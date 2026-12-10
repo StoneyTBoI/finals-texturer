@@ -695,8 +695,7 @@ def _generate_arp_rig(arm_obj, arm_mode, leg_mode, report):
         bpy.ops.arp.quick_make_rig("EXEC_DEFAULT", mode="PRESERVE", match_to_rig=True,
                                    arm_ik_fk=arm_mode, leg_ik_fk=leg_mode,
                                    remove_root=True, show_in_front=True,
-                                   preserve_volume=False, match_origin=True,
-                                   constrain_overrides=False)
+                                   preserve_volume=False, match_origin=True)
     except Exception:
         # remove the half-built rig so the scene stays clean, then re-raise
         _ensure_object_mode()
