@@ -14,6 +14,7 @@ from bpy.props import EnumProperty
 
 from . import blueprints, importer, search, ui
 from .ue_assets import AssetFinder, Log, asset_name, resolve_material, skeletal_slots
+from . import level_import
 
 GAME = "Discovery/Content/Discovery/"
 GM = GAME + "Core/Gamemodes/"
@@ -389,9 +390,10 @@ def draw(layout, context):
         ui.draw_status(layout, level, text, groups, export=export_paths(root, obj), what=obj["name"])
     layout.operator(FT_OT_object_import.bl_idname, icon="IMPORT")
     ui.draw_options(layout, context, "OBJECTS", lambda c: _draw_options(c, context))
+    level_import.draw(layout, context)
 
 
-CLASSES = (FT_OT_object_import,)
+CLASSES = (FT_OT_object_import,) + level_import.CLASSES
 
 
 def register(root_getter, report):
