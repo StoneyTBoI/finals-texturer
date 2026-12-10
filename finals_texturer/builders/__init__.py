@@ -14,6 +14,7 @@ from .clothing import (build_attachment, build_feather, build_glass, build_holog
                        build_watch)
 from .character import (build_eye, build_eyelash, build_face, build_glitter, build_hair_cards, build_hidden,
                         build_nails, build_skin, build_teeth)
+from .cel import build_cel, build_cel_eye
 from .weapon import build_weapon, build_weapon_fx, build_weapon_preset, build_weapon_text
 from .weapon_rank import build_weapon_crystal, build_weapon_fresnel
 from .objects import (build_atk_4materials, build_atk_button, build_atk_canister, build_cashout_prop,
@@ -39,6 +40,8 @@ BUILDERS = {
     defaults.EYE: build_eye,
     defaults.EYELASH: build_eyelash,
     defaults.TEETH: build_teeth,
+    defaults.CEL: build_cel,
+    defaults.CEL_EYE: build_cel_eye,
     defaults.HIDDEN: build_hidden,
     defaults.WEAPON: build_weapon,
     defaults.WEAPON_PRESET: build_weapon_preset,

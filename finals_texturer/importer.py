@@ -379,6 +379,8 @@ def apply_to_object(obj, root, skin_choice, log, tags=None, slot_overrides=None)
 
     done = 0
     for i, mslot in enumerate(obj.material_slots):
+        if mslot.material and mslot.material.get("ft_outline_material"):
+            continue                    # the cel outline's slot (cel_outline.py), not a game slot
         psk_name = psk_names[i] if i < len(psk_names) else (clean_name(mslot.material.name) if mslot.material else "")
         slot_name, base_path = _match_slot(slots, psk_name, i)
         target_path, target_json = base_path, None
@@ -421,6 +423,8 @@ def apply_to_object(obj, root, skin_choice, log, tags=None, slot_overrides=None)
         log.info(f"    built as {kind}")
         mslot.material = mat
         done += 1
+    from . import cel_outline
+    cel_outline.apply(obj, log, cm_per_unit(obj))
     return done
 
 

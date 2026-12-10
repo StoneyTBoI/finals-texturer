@@ -117,11 +117,20 @@ OBJ_CABLE = "OBJ_CABLE"        # M_SplineThicken (cable bundles)
 OBJ_POM_DECAL = "OBJ_POM_DECAL"  # M_Decals_POM_Masked (mesh decals, roof trims)
 OBJ_2LAYER = "OBJ_2LAYER"      # M_2LayerBlend_01 (base layer only, approximate)
 OBJ_GRUNGE = "OBJ_GRUNGE"      # M_Decals_Grunge_Atlas_01 (dirt / leak mesh decals)
+CEL = "CEL"                  # M_Charachter_CelShaded (sic): the anime face's body / head / teeth / hair
+CEL_EYE = "CEL_EYE"          # M_Character_CelShaded_Eye: the anime face's eyes
 HIDDEN = "HIDDEN"            # eye shadow shell / wet eye edge: screen-space effects, left invisible
 GENERIC = "GENERIC"          # anything else: guess from texture names
 
 _KNOWN = [
     ("m_character_8layers", LAYERED, "M_Character_8Layers_Master"),
+    # cel-shaded (anime) faces. Before mi_character_: MI_Character_CelShadedEyes_* isn't a layered material.
+    # The eyeshell master is a translucent shadow shell, like M_EyeOcclusion: left invisible.
+    ("m_character_celshadedeyes", HIDDEN, "M_Character_CelShadedEyes"),
+    ("mi_character_celshadedeyes", HIDDEN, "M_Character_CelShadedEyes"),
+    ("m_character_celshaded_eye", CEL_EYE, "M_Character_CelShaded_Eye"),
+    ("m_charachter_celshaded", CEL, "M_Charachter_CelShaded"),        # sic, as in the game files
+    ("m_character_celshaded", CEL, "M_Charachter_CelShaded"),
     ("mi_character_", LAYERED, "M_Character_8Layers_Master"),   # MI_Character_NLayers
     ("m_character_layered", LAYERED_OLD, "M_Character_Layered"),
     ("m_character_preview", PREVIEW, "M_Character_Preview"),
