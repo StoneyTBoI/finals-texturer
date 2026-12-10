@@ -14,7 +14,7 @@ import zlib
 import bpy
 from bpy.props import BoolProperty, EnumProperty
 
-from . import importer, posing, search, ui
+from . import importer, posing, search, ui, anim_import
 from .ue_assets import Log
 
 _FILE = os.path.join(os.path.dirname(__file__), "data", "poses.json")
@@ -338,10 +338,11 @@ def draw(layout, context):
     row.scale_y = 1.3
     row.operator(FT_OT_pose_apply.bl_idname, icon="POSE_HLT")
     row.operator(FT_OT_pose_reset.bl_idname, icon="LOOP_BACK")
+    anim_import.draw(layout, context)
     ui.draw_options(layout, context, "POSES", lambda c: _draw_options(c, context))
 
 
-CLASSES = (FT_OT_pose_apply, FT_OT_pose_reset)
+CLASSES = (FT_OT_pose_apply, FT_OT_pose_reset) + anim_import.CLASSES
 
 
 def register(root_getter, report):
@@ -359,6 +360,7 @@ def register(root_getter, report):
         description="When neither the hand nor the selection has this weapon, import it (the Weapons tab's "
                     "skin if it's the same weapon, else the default) and put it in the right hand")
     search.add_tab("pose", _find, _pick, "Weapon or pose name")
+    anim_import.register_props()
 
 
 def unregister():
@@ -368,3 +370,4 @@ def unregister():
     del bpy.types.Scene.ft_pose_weapon
     for c in reversed(CLASSES):
         bpy.utils.unregister_class(c)
+    anim_import.unregister_props()
