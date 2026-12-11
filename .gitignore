@@ -42,3 +42,7 @@ desktop.ini
 finals_texturer/bin/
 exporter/bin/
 exporter/obj/
+
+# ── Backups and raw exporter lists (a development leftover, never part of the add-on) ──
+*.bak
+anims.jsonl

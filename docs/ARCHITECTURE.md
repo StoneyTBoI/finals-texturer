@@ -29,14 +29,17 @@ format, so the add-on reads everything the same way whichever tool exported it.
 | `defaults.py` | Built-in master defaults, shader-type detection (`_KNOWN`, `_EXACT`, `shader_type`), null textures |
 | `nodes.py` | `NodeBuilder`: node helpers (mix / math / vmath / map_range…), sections → frames, layout |
 | `groups.py` | Shared node groups (`VERSION`: bump it when a group changes so old files rebuild it) |
-| `builders/` | One builder per game master family: `common.py` (`Ctx`: textures, UVs, parameters, output, generic fallback), `clothing.py`, `character.py`, `weapon.py`, `weapon_rank.py`, `objects.py`; `__init__.py` holds the `BUILDERS` table |
+| `builders/` | One builder per game master family: `common.py` (`Ctx`: textures, UVs, parameters, output, generic fallback), `clothing.py`, `character.py`, `cel.py` (cel-shaded anime faces), `weapon.py`, `weapon_rank.py`, `objects.py`; `__init__.py` holds the `BUILDERS` table |
 | `importer.py` | PSK import, unit scale, slot matching, `apply_to_object` (build every slot's material), `import_item` (an item from its skin DA), class fitting, socket placement |
 | `character.py` | Character tab: faces, body + head import per class, head-follows-body constraints |
 | `clothing_tab.py` | Clothing tab: category → item → skin pickers, export status, search, Import / Apply, attach to the selected character, body cosmetics |
 | `cosmetics.py` | Body paint / tattoos / makeup / eye colours: wear / take off per body slot, parameter overlays |
 | `weapons.py` | Weapons tab: weapon list, skins, assembly of parts on sockets |
 | `objects_tab.py`, `blueprints.py` | Objects tab: catalogued objects assembled from Blueprints |
+| `level_import.py` | Level import (prototype), drawn in the Objects tab: a sub-level `.json` becomes placed meshes and Blueprint actors, one collection-instance empty per actor over per-piece templates in "FT Level Templates" |
 | `posing.py`, `poses_tab.py` | Posing tab: `.psa` reader, pose maths, Auto-Rig Pro controls, weapon in hand |
+| `anim_import.py` | Posing tab, Animation section: a full `.psa` as keyframes on the game rig, the props the animation spawns (Blueprints, skeletal props, simple fall physics), the weapon and its parts following the animation, animation list from `data/animations.json` |
+| `cel_outline.py` | Inverted-hull outline for cel skin faces (called from `importer.apply_to_object`) |
 | `rigging.py` | Rigging tab: simplify the game rig, attach pieces, Auto-Rig Pro Quick Rig |
 | `shapekeys.py` | Body-type and item shape keys |
 | `sockets.py` | Socket table (`data/sockets.json`) and static-mesh placement |
@@ -108,6 +111,7 @@ Generated from the game files with scripts in `dev_tools/`; **regenerate after g
 | `props.json` | `dev_tools/shader_extract/build_props.py` | Objects tab props catalogue |
 | `poses.json` | `dev_tools/build_poses.py` | Posing tab weapon stances and MVP poses |
 | `sockets.json` | `dev_tools/build_sockets.py` | Character skeleton sockets and bone transforms |
+| `animations.json` | `dev_tools/build_animations.py` (from `ft_exporter list`) | Animation names and paths per folder (first-person and Blueprint entries left out) |
 
 These hold names, paths and transforms only, never game assets.
 
